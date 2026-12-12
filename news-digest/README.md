@@ -1,44 +1,52 @@
-# News Digest Pipeline
+# Automated News Gathering & Digest Pipeline
 
-Automated tech/startup news gathering and digest pipeline (AI Engineer Intern trial).
+Collects tech and startup news, merges duplicate stories, extracts structured facts
+with an LLM, checks them against the source text and publishes a digest.
 
-## Status
-- [x] Day 1: multi-source ingestion + deduplication
-- [ ] Day 2: LLM extraction, fact grounding, filter and rank
-- [ ] Day 3: edition.md/json, FastAPI endpoints, final tests, demo video
+## Setup (Python 3.13)
 
-## Setup
-```bash
-pip install -r requirements.txt
-cp .env.example .env
-python -m pytest -q          # offline: uses saved fixtures, no API keys needed
-python -m news_digest.pipeline   # live run against the configured sources
-```
+    pip install -r requirements.txt
+    copy .env.example .env      # macOS/Linux: cp .env.example .env
+    # add your API key to .env
 
-## Layout
-```
-news_digest/
-  models.py          Article, StoryCluster, RunStats (Pydantic)
-  url_utils.py       normalize_url (strips utm_*, fragments, www., trailing slash)
-  text_utils.py      HTML -> clean text (drops nav/ads/footers)
-  connectors/        base (fetch_raw + pure parse), feed (RSS+Atom), html_listing
-  sources.py         the configured source list (2 feeds + 1 HTML page)
-  dedup.py           exact URL dedup, then fuzzy story clustering
-  pipeline.py        ingest(): fetch -> dedup -> clusters + run stats
-tests/               fixtures (RSS, Atom, HTML) + test_day1.py
-```
+## Run
 
-## Design notes (Day 1)
-**Connectors.** Each one splits `fetch_raw()` (network) from `parse()` (pure), so tests
-run on saved fixtures. Items missing a title or URL are skipped; a missing or
-unparseable date becomes `None`. One failing source is logged and skipped, not fatal.
+    pytest -q                        # offline, no API key needed
+    python -m news_digest.day3       # writes data/edition.md and data/edition.json
+    uvicorn news_digest.api:app      # API on http://127.0.0.1:8000
+    python -m news_digest.demo_dedup # offline dedup demo (fictional data)
 
-**Deduplication.**
-1. Exact: normalized URL equality; keeps the copy with more text.
-2. Fuzzy: score = 0.5 * title Jaccard + 0.5 * TF-IDF cosine on the lede, threshold 0.45,
-   grouped with union-find so chained follow-ups end up in one cluster.
-   Two guards prevent false merges: titles must share a proper-noun entity (so
-   "Acme raises $20M" and "Beta raises $20M" stay separate), and articles more than
-   3 days apart never merge. Money is normalized so "$20 million" matches "$20M".
-   No embeddings or vector DB (out of scope); upgrading the similarity function is
-   a one-function change in `dedup.py`.
+| Endpoint | What it does |
+|---|---|
+| `POST /editions/generate` | Runs the pipeline and saves a new edition |
+| `GET /editions/latest` | Latest edition as JSON (`?format=md` for Markdown) |
+
+## Pipeline
+
+1. **Ingest:** two feeds (TechCrunch Startups, The Verge) and one HTML page (Crunchbase News).
+2. **Deduplicate:** normalized URL first, then title overlap + TF-IDF cosine similarity,
+   with a shared-name check and a 3-day window to avoid false merges.
+3. **Extract:** one LLM call per story with a strict JSON schema, validated by Pydantic,
+   with one repair attempt.
+4. **Ground:** names, amounts, roles and numbers must appear in the source text.
+   Failures set `needs_review`.
+5. **Rank:** 40% recency, 30% source count, 30% model confidence; flagged items are halved.
+6. **Publish:** flagged items are left out of `edition.md` and listed under `review_queue`
+   in `edition.json`.
+
+## Design choices
+
+- **One flat schema:** classification and extraction in a single call; strict structured
+  output does not accept a top-level union.
+- **Source links come from our data**, never from the model.
+- **Lexical similarity, not embeddings:** enough for this scale and easy to explain.
+- **A run where every LLM call fails is not saved**, so a good edition is not replaced.
+
+## Limits and next steps
+
+- Grounding proves a name or number appears in the source, not that it is used correctly.
+- Only the highest-priority stories reach the LLM (`LLM_MAX_CLUSTERS`).
+- Crunchbase refuses article pages (403), so only its listing teasers are used.
+- No dedicated hiring or talent source yet, so those sections are often empty.
+- Next: more sources, claim-level checks, history so stories are not repeated across editions.
+- The API has no authentication; run it locally only.
