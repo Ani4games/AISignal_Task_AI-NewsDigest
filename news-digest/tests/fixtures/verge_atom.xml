@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>The Verge Tech</title>
+  <id>tag:theverge.com,2026:tech</id>
+  <updated>2026-12-08T20:00:00Z</updated>
+  <entry>
+    <title>Acme Robotics lands $20 million Series A from Sequoia</title>
+    <link rel="alternate" type="text/html" href="https://www.theverge.com/2026/12/8/acme-robotics-funding?ref=homepage"/>
+    <id>tag:theverge.com,2026:acme</id>
+    <published>2026-12-08T15:10:00Z</published>
+    <updated>2026-12-08T15:20:00Z</updated>
+    <content type="html">&lt;p&gt;Warehouse robotics startup Acme Robotics announced a $20 million Series A round led by Sequoia Capital on Tuesday.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Orbit Labs hires ex-Stripe engineer Jane Doe as CTO</title>
+    <link rel="alternate" href="https://www.theverge.com/2026/12/7/orbit-labs-cto"/>
+    <id>tag:theverge.com,2026:orbit</id>
+    <updated>2026-12-07T09:00:00Z</updated>
+    <summary type="html">&lt;p&gt;Orbit Labs has appointed Jane Doe, formerly of Stripe, as its chief technology officer.&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Gadget review: a very different topic</title>
+    <link rel="alternate" href="https://www.theverge.com/2026/12/8/gadget-review"/>
+    <id>tag:theverge.com,2026:gadget</id>
+    <updated>2026-12-08T11:00:00Z</updated>
+    <summary>A review of a pair of headphones.</summary>
+  </entry>
+</feed>

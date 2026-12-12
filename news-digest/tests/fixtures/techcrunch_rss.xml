@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>TechCrunch Startups</title>
+    <link>https://techcrunch.com/</link>
+    <item>
+      <title>Acme Robotics raises $20M Series A led by Sequoia</title>
+      <link>https://techcrunch.com/2026/12/08/acme-robotics-series-a/?utm_source=rss&amp;utm_medium=feed</link>
+      <pubDate>Tue, 08 Dec 2026 14:00:00 +0000</pubDate>
+      <description>&lt;p&gt;Acme Robotics, a warehouse automation startup, has raised $20M in a Series A round led by Sequoia Capital, with participation from Index Ventures.&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p>Acme Robotics, a warehouse automation startup, has raised <strong>$20M</strong> in a Series A round led by Sequoia Capital, with participation from Index Ventures.</p><div class="newsletter-signup">Subscribe to our newsletter!</div><p>The company says it will use the money to hire engineers and expand to Europe.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Beta Health raises $20M Series A to digitize clinics</title>
+      <link>https://techcrunch.com/2026/12/08/beta-health-series-a/</link>
+      <pubDate>Tue, 08 Dec 2026 16:30:00 +0000</pubDate>
+      <description>&lt;p&gt;Beta Health, a clinic software company, closed a $20M Series A round led by Andreessen Horowitz.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Item with no link should be skipped</title>
+      <pubDate>Tue, 08 Dec 2026 10:00:00 +0000</pubDate>
+      <description>This item cannot be cited.</description>
+    </item>
+    <item>
+      <title>Jane Doe leaves Stripe to become CTO of Orbit Labs</title>
+      <link>https://techcrunch.com/2026/12/07/jane-doe-orbit-cto/</link>
+      <description>&lt;p&gt;Jane Doe, previously head of infrastructure at Stripe, is joining Orbit Labs as chief technology officer.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

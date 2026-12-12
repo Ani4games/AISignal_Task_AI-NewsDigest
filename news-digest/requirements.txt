@@ -1,0 +1,8 @@
+pydantic>=2,<3
+httpx
+feedparser
+beautifulsoup4
+python-dateutil
+fastapi
+uvicorn
+pytest
